@@ -1,0 +1,2 @@
+class Weatherview < ApplicationRecord
+end

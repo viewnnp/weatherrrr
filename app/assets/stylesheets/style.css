@@ -1,0 +1,413 @@
+/* ================================
+   สไตล์หน้าเรียนรู้สภาพอากาศ
+   เขียนแบบง่าย ๆ สำหรับมือใหม่
+================================ */
+
+/* --- ตั้งค่าพื้นฐานทั้งหน้า --- */
+body {
+    font-family: 'Mitr', sans-serif;
+    background-color: #d4f1f9;
+    color: #2d2d2d;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* --- ซ่อน radio button ทั้งหมด (ใช้ CSS trick แทน JS) --- */
+  input[type=radio] {
+    display: none;
+  }
+  
+  /* --- กล่องกลางหน้า --- */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px 60px 20px;
+  }
+  
+  .hero {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  
+  .hero-badge {
+    display: inline-block;
+    background-color: white;
+    border: 2px solid white;
+    border-radius: 40px;
+    padding: 6px 20px;
+    font-size: 13px;
+    color: #3a8fc4;
+    margin-bottom: 16px;
+  }
+  
+  .hero h1 {
+    font-family: 'Kanit', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: #1a6e9e;
+  }
+  
+  .hero p {
+    font-size: 17px;
+    color: #3a7fa8;
+    margin-top: 10px;
+  }
+  
+  /* --- หัวข้อแต่ละหมวด --- */
+  .section-label {
+    font-family: 'Kanit', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #1a6e9e;
+    margin-bottom: 16px;
+  }
+  
+  /* ================================
+     การ์ดสภาพอากาศ
+  ================================ */
+  
+  /* กล่องที่ครอบการ์ดทั้งหมด */
+  .weather-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  
+  /* การ์ดแต่ละใบ */
+  .weather-card {
+    background-color: white;
+    border-radius: 24px;
+    padding: 22px 16px 18px 16px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    width: 130px;
+  }
+  
+  /* เมื่อเอาเมาส์ชี้ที่การ์ด */
+  .weather-card:hover {
+    border-color: #4abde8;
+    background-color: #f0faff;
+  }
+  
+  /* เมื่อคลิกเลือกการ์ด */
+  #w1:checked ~ .weather-grid label[for=w1],
+  #w2:checked ~ .weather-grid label[for=w2],
+  #w3:checked ~ .weather-grid label[for=w3],
+  #w4:checked ~ .weather-grid label[for=w4],
+  #w5:checked ~ .weather-grid label[for=w5],
+  #w6:checked ~ .weather-grid label[for=w6] {
+    border-color: #4abde8;
+    background-color: #e0f5ff;
+  }
+  
+  /* ไอคอน emoji บนการ์ด */
+  .wi {
+    font-size: 52px;
+    display: block;
+    margin-bottom: 10px;
+  }
+  
+  /* ชื่อภาษาไทย */
+  .wname {
+    font-family: 'Kanit', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a6e9e;
+    margin-bottom: 2px;
+  }
+  
+  /* ชื่อภาษาอังกฤษ */
+  .wen {
+    font-size: 11px;
+    color: #7ab8d4;
+  }
+  
+  /* ================================
+     กล่องรายละเอียด
+  ================================ */
+  .detail-panel {
+    background-color: white;
+    border-radius: 24px;
+    padding: 28px 30px;
+    margin-bottom: 48px;
+    min-height: 140px;
+    border: 2px solid #d0eaf5;
+  }
+  
+  /* ซ่อนรายละเอียดทุกอันไว้ก่อน */
+  .detail {
+    display: none;
+  }
+  
+  /* แสดงรายละเอียดเมื่อเลือกการ์ด */
+  #w1:checked ~ .detail-panel .d1,
+  #w2:checked ~ .detail-panel .d2,
+  #w3:checked ~ .detail-panel .d3,
+  #w4:checked ~ .detail-panel .d4,
+  #w5:checked ~ .detail-panel .d5,
+  #w6:checked ~ .detail-panel .d6 {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  
+  /* ซ่อนข้อความ placeholder เมื่อมีการเลือก */
+  #w1:checked ~ .detail-panel .detail-placeholder,
+  #w2:checked ~ .detail-panel .detail-placeholder,
+  #w3:checked ~ .detail-panel .detail-placeholder,
+  #w4:checked ~ .detail-panel .detail-placeholder,
+  #w5:checked ~ .detail-panel .detail-placeholder,
+  #w6:checked ~ .detail-panel .detail-placeholder {
+    display: none;
+  }
+  
+  /* ข้อความเมื่อยังไม่เลือกอะไร */
+  .detail-placeholder {
+    color: #7ab8d4;
+    font-size: 15px;
+    text-align: center;
+    padding: 18px 0;
+  }
+  
+  /* emoji ใหญ่ในกล่องรายละเอียด */
+  .dicon {
+    font-size: 72px;
+  }
+  
+  /* ชื่อหัวข้อ */
+  .dtitle {
+    font-family: 'Kanit', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a5f8a;
+    margin-bottom: 6px;
+  }
+  
+  /* ชื่อภาษาอังกฤษเล็ก ๆ */
+  .den {
+    font-size: 14px;
+    color: #7ab8d4;
+  }
+  
+  /* คำอธิบาย */
+  .ddesc {
+    font-size: 15px;
+    color: #4a7a99;
+    line-height: 1.8;
+    margin-top: 6px;
+  }
+  
+  /* กล่องแท็ก */
+  .dtags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+  }
+  
+  /* แท็กแต่ละอัน */
+  .tag {
+    background-color: #e0f5ff;
+    color: #2385b5;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    border: 1px solid #b0dcf0;
+  }
+  
+  /* ================================
+     ส่วนทดสอบความรู้ (Quiz)
+  ================================ */
+  .quiz-box {
+    background-color: white;
+    border-radius: 24px;
+    padding: 28px 30px;
+    border: 2px solid #d0eaf5;
+  }
+  
+  /* แถบเลือกข้อ */
+  .qtabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  
+  /* ปุ่มเลือกข้อ */
+  .qtab {
+    padding: 6px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'Kanit', sans-serif;
+    background-color: #e0f5ff;
+    color: #4a90b5;
+    border: 1px solid #b0dcf0;
+  }
+  
+  /* ปุ่มที่กำลังเลือกอยู่ */
+  #q1:checked ~ .quiz-box .qtab[for=q1],
+  #q2:checked ~ .quiz-box .qtab[for=q2],
+  #q3:checked ~ .quiz-box .qtab[for=q3],
+  #q4:checked ~ .quiz-box .qtab[for=q4] {
+    background-color: #4abde8;
+    color: white;
+    border-color: #4abde8;
+  }
+  
+  /* ซ่อนบล็อกคำถามทั้งหมด */
+  .qblock {
+    display: none;
+  }
+  
+  /* แสดงเฉพาะข้อที่เลือก */
+  #q1:checked ~ .quiz-box .qb1,
+  #q2:checked ~ .quiz-box .qb2,
+  #q3:checked ~ .quiz-box .qb3,
+  #q4:checked ~ .quiz-box .qb4 {
+    display: block;
+  }
+  
+  /* emoji ประกอบคำถาม */
+  .qicon {
+    font-size: 46px;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  
+  /* ข้อความคำถาม */
+  .qtext {
+    font-family: 'Kanit', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a5f8a;
+    margin-bottom: 18px;
+  }
+  
+  /* กล่องตัวเลือก */
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  
+  /* ตัวเลือกแต่ละอัน */
+  .choice {
+    display: block;
+    padding: 12px 10px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-family: 'Kanit', sans-serif;
+    font-size: 15px;
+    text-align: center;
+    background-color: #e0f5ff;
+    border: 2px solid #b0dcf0;
+    color: #1a6e9e;
+  }
+  
+  /* เมื่อเอาเมาส์ชี้ตัวเลือก */
+  .choice:hover {
+    background-color: #c0e8f8;
+  }
+  
+  /* --- สีเมื่อตอบถูก (เขียว) --- */
+  #q1b:checked ~ .quiz-box .qb1 label[for=q1b],
+  #q2c:checked ~ .quiz-box .qb2 label[for=q2c],
+  #q3a:checked ~ .quiz-box .qb3 label[for=q3a],
+  #q4c:checked ~ .quiz-box .qb4 label[for=q4c] {
+    background-color: #d4f8e0;
+    border-color: #50c878;
+    color: #1a7a40;
+  }
+  
+  /* --- สีเมื่อตอบผิด (แดง) --- */
+  #q1a:checked ~ .quiz-box .qb1 label[for=q1a],
+  #q1c:checked ~ .quiz-box .qb1 label[for=q1c],
+  #q1d:checked ~ .quiz-box .qb1 label[for=q1d],
+  
+  #q2a:checked ~ .quiz-box .qb2 label[for=q2a],
+  #q2b:checked ~ .quiz-box .qb2 label[for=q2b],
+  #q2d:checked ~ .quiz-box .qb2 label[for=q2d],
+  
+  #q3b:checked ~ .quiz-box .qb3 label[for=q3b],
+  #q3c:checked ~ .quiz-box .qb3 label[for=q3c],
+  #q3d:checked ~ .quiz-box .qb3 label[for=q3d],
+  
+  #q4a:checked ~ .quiz-box .qb4 label[for=q4a],
+  #q4b:checked ~ .quiz-box .qb4 label[for=q4b],
+  #q4d:checked ~ .quiz-box .qb4 label[for=q4d] {
+    background-color: #fde0e0;
+    border-color: #ff6464;
+    color: #a83232;
+  }
+  
+  /* --- ไฮไลต์คำตอบที่ถูกเมื่อตอบผิด --- */
+  #q1a:checked ~ .quiz-box .qb1 label[for=q1b],
+  #q1c:checked ~ .quiz-box .qb1 label[for=q1b],
+  #q1d:checked ~ .quiz-box .qb1 label[for=q1b],
+  
+  #q2a:checked ~ .quiz-box .qb2 label[for=q2c],
+  #q2b:checked ~ .quiz-box .qb2 label[for=q2c],
+  #q2d:checked ~ .quiz-box .qb2 label[for=q2c],
+  
+  #q3b:checked ~ .quiz-box .qb3 label[for=q3a],
+  #q3c:checked ~ .quiz-box .qb3 label[for=q3a],
+  #q3d:checked ~ .quiz-box .qb3 label[for=q3a],
+  
+  #q4a:checked ~ .quiz-box .qb4 label[for=q4c],
+  #q4b:checked ~ .quiz-box .qb4 label[for=q4c],
+  #q4d:checked ~ .quiz-box .qb4 label[for=q4c] {
+    border-color: #50c878;
+  }
+  
+  /* กล่องข้อความผลลัพธ์ */
+  .fb {
+    margin-top: 14px;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: center;
+    min-height: 24px;
+  }
+  
+  /* ซ่อนข้อความถูก/ผิดไว้ก่อน */
+  .fb-ok { display: none; color: #1a7a40; }
+  .fb-no { display: none; color: #c0392b; }
+  
+  /* แสดงข้อความ "ถูก" */
+  #q1b:checked ~ .quiz-box .qb1 .fb-ok,
+  #q2c:checked ~ .quiz-box .qb2 .fb-ok,
+  #q3a:checked ~ .quiz-box .qb3 .fb-ok,
+  #q4c:checked ~ .quiz-box .qb4 .fb-ok {
+    display: block;
+  }
+  
+  /* แสดงข้อความ "ผิด" */
+  #q1a:checked ~ .quiz-box .qb1 .fb-no,
+  #q1c:checked ~ .quiz-box .qb1 .fb-no,
+  #q1d:checked ~ .quiz-box .qb1 .fb-no,
+  
+  #q2a:checked ~ .quiz-box .qb2 .fb-no,
+  #q2b:checked ~ .quiz-box .qb2 .fb-no,
+  #q2d:checked ~ .quiz-box .qb2 .fb-no,
+  
+  #q3b:checked ~ .quiz-box .qb3 .fb-no,
+  #q3c:checked ~ .quiz-box .qb3 .fb-no,
+  #q3d:checked ~ .quiz-box .qb3 .fb-no,
+  
+  #q4a:checked ~ .quiz-box .qb4 .fb-no,
+  #q4b:checked ~ .quiz-box .qb4 .fb-no,
+  #q4d:checked ~ .quiz-box .qb4 .fb-no {
+    display: block;
+  }
+  
+  /* ================================
+     ส่วนท้ายหน้า (Footer)
+  ================================ */
+  footer {
+    text-align: center;
+    margin-top: 56px;
+    font-size: 13px;
+    color: #6aaac8;
+  }

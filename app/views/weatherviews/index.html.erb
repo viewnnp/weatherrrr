@@ -1,0 +1,180 @@
+<div class="sky-bg">
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+</div>
+
+<input type="radio" name="weather" id="w1">
+<input type="radio" name="weather" id="w2">
+<input type="radio" name="weather" id="w3">
+<input type="radio" name="weather" id="w4">
+<input type="radio" name="weather" id="w5">
+<input type="radio" name="weather" id="w6">
+
+<input type="radio" name="q1" id="q1a"><input type="radio" name="q1" id="q1b">
+<input type="radio" name="q1" id="q1c"><input type="radio" name="q1" id="q1d">
+<!-- Q2 -->
+<input type="radio" name="q2" id="q2a"><input type="radio" name="q2" id="q2b">
+<input type="radio" name="q2" id="q2c"><input type="radio" name="q2" id="q2d">
+<!-- Q3 -->
+<input type="radio" name="q3" id="q3a"><input type="radio" name="q3" id="q3b">
+<input type="radio" name="q3" id="q3c"><input type="radio" name="q3" id="q3d">
+<!-- Q4 -->
+<input type="radio" name="q4" id="q4a"><input type="radio" name="q4" id="q4b">
+<input type="radio" name="q4" id="q4c"><input type="radio" name="q4" id="q4d">
+<!-- Quiz tab selector -->
+<input type="radio" name="qtab" id="q1" checked>
+<input type="radio" name="qtab" id="q2">
+<input type="radio" name="qtab" id="q3">
+<input type="radio" name="qtab" id="q4">
+
+<main>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">🌍 เรียนรู้สำหรับเด็ก ๆ</div>
+     <p>กดที่การ์ดเพื่อดูรายละเอียด แล้วทดสอบความรู้ด้านล่าง!</p>
+  </div>
+
+  <!-- Cards -->
+  <div class="section-label">🃏 สภาพอากาศต่าง ๆ</div>
+  <div class="weather-grid">
+    <label class="weather-card" for="w1"><span class="wi">☀️</span><div class="wname">แดดจัด</div><div class="wen">Sunny</div></label>
+    <label class="weather-card" for="w2"><span class="wi">⛅</span><div class="wname">มีเมฆบางส่วน</div><div class="wen">Partly Cloudy</div></label>
+    <label class="weather-card" for="w3"><span class="wi">🌧️</span><div class="wname">ฝนตก</div><div class="wen">Rainy</div></label>
+    <label class="weather-card" for="w4"><span class="wi">⛈️</span><div class="wname">พายุฝนฟ้าคะนอง</div><div class="wen">Thunderstorm</div></label>
+    <label class="weather-card" for="w5"><span class="wi">❄️</span><div class="wname">หิมะตก</div><div class="wen">Snowy</div></label>
+    <label class="weather-card" for="w6"><span class="wi">🌈</span><div class="wname">รุ้งกินน้ำ</div><div class="wen">Rainbow</div></label>
+  </div>
+
+  <!-- Detail panel -->
+  <div class="section-label">📖 รายละเอียด</div>
+  <div class="detail-panel">
+    <div class="detail-placeholder">👆 กดที่การ์ดด้านบนเพื่อดูข้อมูล!</div>
+
+    <div class="detail d1">
+      <div class="dicon">☀️</div>
+      <div class="dbody">
+        <div class="dtitle">แดดจัด <span class="den">(Sunny)</span></div>
+        <div class="ddesc">วันที่ท้องฟ้าสดใส ไม่มีเมฆ แสงแดดส่องสว่างทั่วทุกที่ อากาศอุ่น เหมาะกับการเล่นกลางแจ้งและปิกนิก</div>
+        <div class="dtags"><span class="tag">ร้อน</span><span class="tag">สว่าง</span><span class="tag">ไม่มีเมฆ</span><span class="tag">เหมาะกลางแจ้ง</span></div>
+      </div>
+    </div>
+
+    <div class="detail d2">
+      <div class="dicon">⛅</div>
+      <div class="dbody">
+        <div class="dtitle">มีเมฆบางส่วน <span class="den">(Partly Cloudy)</span></div>
+        <div class="ddesc">มีเมฆบางส่วนปกคลุมท้องฟ้า แต่ยังเห็นแสงแดดได้อยู่ อากาศไม่ร้อนมาก เหมาะสำหรับกิจกรรมกลางแจ้ง</div>
+        <div class="dtags"><span class="tag">อากาศอุ่น</span><span class="tag">มีเมฆบ้าง</span><span class="tag">แดดบางส่วน</span></div>
+      </div>
+    </div>
+
+    <div class="detail d3">
+      <div class="dicon">🌧️</div>
+      <div class="dbody">
+        <div class="dtitle">ฝนตก <span class="den">(Rainy)</span></div>
+        <div class="ddesc">ฝนตกลงมาจากก้อนเมฆ น้ำฝนช่วยให้ต้นไม้เติบโต สัตว์หลายชนิดชอบฝน ควรพกร่มออกไปข้างนอก</div>
+        <div class="dtags"><span class="tag">เปียก</span><span class="tag">เย็น</span><span class="tag">ต้องใช้ร่ม</span><span class="tag">ต้นไม้โต</span></div>
+      </div>
+    </div>
+
+    <div class="detail d4">
+      <div class="dicon">⛈️</div>
+      <div class="dbody">
+        <div class="dtitle">พายุฝนฟ้าคะนอง <span class="den">(Thunderstorm)</span></div>
+        <div class="ddesc">ฝนตกหนักพร้อมฟ้าร้องและฟ้าแลบ ลมแรงมาก ควรอยู่ในบ้าน หลีกเลี่ยงต้นไม้ใหญ่และที่โล่งแจ้ง</div>
+        <div class="dtags"><span class="tag">อันตราย</span><span class="tag">ฟ้าร้อง</span><span class="tag">ลมแรง</span><span class="tag">ฝนหนัก</span></div>
+      </div>
+    </div>
+
+    <div class="detail d5">
+      <div class="dicon">❄️</div>
+      <div class="dbody">
+        <div class="dtitle">หิมะตก <span class="den">(Snowy)</span></div>
+        <div class="ddesc">น้ำแข็งผลึกขาวบริสุทธิ์ร่วงลงมาจากท้องฟ้า อากาศเย็นมาก ทุกอย่างถูกปกคลุมด้วยสีขาว เล่นปั้นตุ๊กตาหิมะได้</div>
+        <div class="dtags"><span class="tag">หนาวมาก</span><span class="tag">สีขาว</span><span class="tag">ลื่น</span><span class="tag">น่ารัก</span></div>
+      </div>
+    </div>
+
+    <div class="detail d6">
+      <div class="dicon">🌈</div>
+      <div class="dbody">
+        <div class="dtitle">รุ้งกินน้ำ <span class="den">(Rainbow)</span></div>
+        <div class="ddesc">แสงอาทิตย์ส่องผ่านเม็ดฝน เกิดเป็นแถบสีสวยงาม 7 สีบนท้องฟ้า ได้แก่ แดง ส้ม เหลือง เขียว น้ำเงิน คราม ม่วง</div>
+        <div class="dtags"><span class="tag">7 สี</span><span class="tag">สวยงาม</span><span class="tag">หลังฝน</span><span class="tag">หายาก</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz -->
+  <div class="quiz-wrap">
+    <div class="section-label">🎯 ทดสอบความรู้</div>
+    <div class="quiz-box">
+
+      <!-- Tabs -->
+      <div class="qtabs">
+        <label class="qtab" for="q1">ข้อ 1</label>
+        <label class="qtab" for="q2">ข้อ 2</label>
+        <label class="qtab" for="q3">ข้อ 3</label>
+        <label class="qtab" for="q4">ข้อ 4</label>
+      </div>
+
+      <!-- Q1 -->
+      <div class="qblock qb1">
+        <div class="qicon">☂️</div>
+        <div class="qtext">สภาพอากาศใดที่ควรพกร่มออกไปข้างนอก?</div>
+        <div class="choices">
+          <label class="choice" for="q1a">แดดจัด</label>
+          <label class="choice" for="q1b">ฝนตก</label>
+          <label class="choice" for="q1c">หิมะตก</label>
+          <label class="choice" for="q1d">รุ้งกินน้ำ</label>
+        </div>
+        <div class="fb"><span class="fb-ok">🎉 ถูกต้อง! เก่งมากเลย!</span><span class="fb-no">❌ ไม่ถูกนะ — คำตอบที่ถูกคือ "ฝนตก"</span></div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="qblock qb2">
+        <div class="qicon">🌈</div>
+        <div class="qtext">รุ้งกินน้ำมีกี่สี?</div>
+        <div class="choices">
+          <label class="choice" for="q2a">5 สี</label>
+          <label class="choice" for="q2b">6 สี</label>
+          <label class="choice" for="q2c">7 สี</label>
+          <label class="choice" for="q2d">8 สี</label>
+        </div>
+        <div class="fb"><span class="fb-ok">🎉 ถูกต้อง! เก่งมากเลย!</span><span class="fb-no">❌ ไม่ถูกนะ — คำตอบที่ถูกคือ "7 สี"</span></div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="qblock qb3">
+        <div class="qicon">🧺</div>
+        <div class="qtext">สภาพอากาศใดเหมาะสำหรับปิกนิกกลางแจ้ง?</div>
+        <div class="choices">
+          <label class="choice" for="q3a">แดดจัด</label>
+          <label class="choice" for="q3b">พายุฝน</label>
+          <label class="choice" for="q3c">หิมะตก</label>
+          <label class="choice" for="q3d">ฝนตก</label>
+        </div>
+        <div class="fb"><span class="fb-ok">🎉 ถูกต้อง! เก่งมากเลย!</span><span class="fb-no">❌ ไม่ถูกนะ — คำตอบที่ถูกคือ "แดดจัด"</span></div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="qblock qb4">
+        <div class="qicon">⚡</div>
+        <div class="qtext">สภาพอากาศใดอันตรายที่สุด?</div>
+        <div class="choices">
+          <label class="choice" for="q4a">มีเมฆบางส่วน</label>
+          <label class="choice" for="q4b">แดดจัด</label>
+          <label class="choice" for="q4c">พายุฝนฟ้าคะนอง</label>
+          <label class="choice" for="q4d">รุ้งกินน้ำ</label>
+        </div>
+        <div class="fb"><span class="fb-ok">🎉 ถูกต้อง! เก่งมากเลย!</span><span class="fb-no">❌ ไม่ถูกนะ — คำตอบที่ถูกคือ "พายุฝนฟ้าคะนอง"</span></div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>สร้างด้วย ❤️ HTML + CSS อย่างเดียว — ไม่มี JavaScript เลย!</footer>

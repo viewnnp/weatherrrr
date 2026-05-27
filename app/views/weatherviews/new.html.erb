@@ -1,0 +1,11 @@
+<% content_for :title, "New weatherview" %>
+
+<h1>New weatherview</h1>
+
+<%= render "form", weatherview: @weatherview %>
+
+<br>
+
+<div>
+  <%= link_to "Back to weatherviews", weatherviews_path %>
+</div>
